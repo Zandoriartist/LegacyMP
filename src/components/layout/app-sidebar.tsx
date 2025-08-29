@@ -5,10 +5,10 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuButton,
   SidebarFooter,
   SidebarTrigger,
-  SidebarContent
+  SidebarContent,
+  SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -18,13 +18,12 @@ import {
   PlusCircle,
   BarChart,
   User,
-  PanelLeft,
   Settings,
   Flame,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 
-const navItems = [
+export const navItems = [
   { href: '/', label: 'Home', icon: LayoutDashboard },
   { href: '/mint', label: 'Mint', icon: PlusCircle },
   { href: '/wallet', label: 'Wallet', icon: Wallet },
@@ -36,15 +35,15 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar>
-       <SidebarHeader className="p-4 justify-between flex flex-row items-center">
+    <Sidebar collapsible="icon" variant="sidebar" side="left">
+      <SidebarHeader className="p-4 justify-between flex flex-row items-center">
         <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="w-8 h-8 text-primary">
-                <Flame className="w-6 h-6" />
-            </Button>
-            <h2 className="text-lg font-bold tracking-tight text-primary group-data-[collapsible=icon]:hidden">
-                LEGACY MP
-            </h2>
+          <Button variant="ghost" size="icon" className="w-8 h-8 text-primary">
+            <Flame className="w-6 h-6" />
+          </Button>
+          <h2 className="text-lg font-bold tracking-tight text-primary group-data-[collapsible=icon]:hidden">
+            LEGACY MP
+          </h2>
         </div>
         <SidebarTrigger className="group-data-[collapsible=icon]:hidden" />
       </SidebarHeader>
@@ -52,27 +51,35 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Button
-                asChild
-                variant={pathname === item.href ? 'default' : 'ghost'}
-                className="w-full justify-start gap-2"
-              >
-                <Link href={item.href}>
-                  <item.icon className="size-4" />
-                  <span className="group-data-[collapsible=icon]:hidden">
-                    {item.label}
-                  </span>
-                </Link>
-              </Button>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === item.href}
+                  tooltip={item.label}
+                  className="w-full justify-start gap-2"
+                >
+                  <div>
+                    <item.icon className="size-4" />
+                    <span className="group-data-[collapsible=icon]:hidden">
+                      {item.label}
+                    </span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-4">
-         <Button variant="ghost" className="w-full justify-start gap-2">
-            <Settings className="size-4" />
-            <span className="group-data-[collapsible=icon]:hidden">Settings</span>
-        </Button>
+        <SidebarMenuButton
+          tooltip="Settings"
+          className="w-full justify-start gap-2"
+        >
+          <Settings className="size-4" />
+          <span className="group-data-[collapsible=icon]:hidden">
+            Settings
+          </span>
+        </SidebarMenuButton>
       </SidebarFooter>
     </Sidebar>
   );
