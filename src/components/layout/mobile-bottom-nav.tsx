@@ -11,7 +11,7 @@ export function MobileBottomNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm md:hidden">
-      <div className="flex h-16 items-center justify-around">
+      <div className="grid h-16 grid-cols-5 items-center justify-around">
         {navItems.map((item) => (
           <Link
             href={item.href}
@@ -27,7 +27,7 @@ export function MobileBottomNav() {
                 pathname === item.href ? 'text-primary' : ''
               )}
             />
-            <span>{item.label}</span>
+            <span className="truncate text-xs">{item.label}</span>
           </Link>
         ))}
       </div>
