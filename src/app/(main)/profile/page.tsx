@@ -53,7 +53,7 @@ export default function ProfilePage() {
 
             <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
               <div className='flex-1'>
-                <Label>Connected Wallet</Label>
+                <Label>Connected Stellar Wallet</Label>
                 <p className="text-sm font-mono text-muted-foreground">{mockUser.wallets[0].addr}</p>
               </div>
               <Button variant="outline">Link New Wallet</Button>

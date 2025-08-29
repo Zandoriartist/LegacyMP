@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { useActionState } from 'react';
+import { useActionState, useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +18,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useState, useRef, useEffect, useTransition } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Loader2, Sparkles, UploadCloud } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -95,7 +95,7 @@ export function MintForm() {
     console.log(values);
     toast({
       title: 'Mint Submitted (Mock)',
-      description: 'Your NFT is being processed.',
+      description: 'Your NFT is being processed on the Stellar network.',
     });
   }
 
@@ -215,9 +215,9 @@ export function MintForm() {
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Price (SOL)</FormLabel>
+                      <FormLabel>Price (XLM)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="1.5" {...field} />
+                        <Input type="number" placeholder="150.5" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -245,7 +245,7 @@ export function MintForm() {
                     <div className="space-y-0.5">
                       <FormLabel className="text-base">Send as Gift</FormLabel>
                       <FormDescription>
-                        Enable this to make the mint free for the receiver. The app will cover the gas fees.
+                        Enable this to make the mint free for the receiver. The app will cover the network fees.
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -258,7 +258,7 @@ export function MintForm() {
                 )}
               />
               <Button type="submit" className="w-full" size="lg">
-                Mint & Sign
+                Mint & Sign with Freighter
               </Button>
             </div>
           </form>

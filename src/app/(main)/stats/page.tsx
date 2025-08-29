@@ -39,7 +39,7 @@ export default function StatsPage() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={salesData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                         <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`} />
+                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value/1000}k XLM`} />
                         <Tooltip content={<ChartTooltipContent />} cursor={{ fill: 'hsl(var(--card))' }} />
                         <Bar dataKey="sales" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                     </BarChart>
