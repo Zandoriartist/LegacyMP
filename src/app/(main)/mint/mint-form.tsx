@@ -1,9 +1,9 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, useFormState } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { experimental_useFormState as useActionState } from 'react-dom';
+import { useActionState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -82,8 +82,10 @@ export function MintForm() {
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
-        optimizeState.optimizedImageUri = undefined;
-        optimizeState.error = undefined;
+        if (optimizeState) {
+          optimizeState.optimizedImageUri = undefined;
+          optimizeState.error = undefined;
+        }
       };
       reader.readAsDataURL(file);
     }
