@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
-import { FreighterConnectCard } from '@/components/wallet/freighter-connect-card';
 import { mockUser } from '@/lib/data';
 import Image from 'next/image';
 
@@ -52,7 +51,13 @@ export default function ProfilePage() {
                 </div>
             </div>
 
-            <FreighterConnectCard />
+            <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
+              <div className='flex-1'>
+                <Label>Connected Stellar Wallet</Label>
+                <p className="text-sm font-mono text-muted-foreground">{mockUser.wallets[0].addr}</p>
+              </div>
+              <Button variant="outline">Link New Wallet</Button>
+            </div>
              <div className="flex items-center justify-between space-x-2">
               <div>
                 <Label>Hide Wallet Address</Label>
