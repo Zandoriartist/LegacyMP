@@ -20,6 +20,7 @@ import {
   User,
   Settings,
   Flame,
+  Keyboard,
 } from 'lucide-react';
 import { Button } from '../ui/button';
 
@@ -28,6 +29,7 @@ export const navItems = [
   { href: '/mint', label: 'Mint', icon: PlusCircle },
   { href: '/wallet', label: 'Wallet', icon: Wallet },
   { href: '/stats', label: 'Stats', icon: BarChart },
+  { href: '/web3-typing', label: 'Typing', icon: Keyboard },
   { href: '/profile', label: 'Profile', icon: User },
 ];
 
